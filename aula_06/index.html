@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validação e integração com JS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Cadastro Simples</h1>
+        <form id="cadastroForm" >
+
+            <div class="input-group">
+                <label for="email"> E-mail:</label>
+                <input type="email" id="email" name="email" required oninput="validarEmail()">
+                <p id="mensagemErro" class="mensagem-status"></p>
+            
+            </div>
+            <!--tentativa de senha-->
+             
+            <div class="input-group">
+                <label for="senha"> Senha:</label>
+                <input type="password" id="senha" name="senha" required oninput="validarSenha()">
+                <p id="mensagemErroSenha" class="mensagem-status"></p>
+
+                <label for="confirmaSenha"> Confirme a Senha:</label>
+                <input type="password" id="confirmaSenha" name="confirmaSenha" required oninput="validarSenha()">
+                <p id="mensagemErroConfirmaSenha" class="mensagem-status"></p>
+                <p id="mensagemErro" class="mensagem-status"></p>
+            </div>
+            
+            <button type="submit" id="btnEnviar" disabled> Enviar Cadastro</button>
+            <!--tentativa de senha-->
+
+
+
+        </form>
+        
+
+    </div>
+
+    <script src="script.js"> </script>
+
+
+    
+</body>
+</html>
