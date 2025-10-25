@@ -1,45 +1,39 @@
 
-(function () {
-    'use strict'
-    const forms = document.querySelectorAll('.needs-validation')
-    Array.from(forms).forEach(form => {
-        form.addEventListener('submit', event => {
+function validarEmail() {
+    const emailInput = document.getElementById('email');
+    const mensagemErro = document.getElementById('mensagemErro');
+    const btnEnviar = document.getElementById('btnEnviar');
+    const email = emailInput.value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    let isValido = false;
 
-            if (!form.checkValidity()) {
+    if (email === "") {
+   
+        mensagemErro.textContent = "Digite seu e-mail para continuar.";
+        mensagemErro.className = 'mensagem-status'; 
+        isValido = false;
 
-                event.preventDefault()
-                event.stopPropagation()
-            }
+    } else if (emailRegex.test(email)) {
+        mensagemErro.textContent = "E-mail válido!";
+        mensagemErro.className = 'mensagem-status sucesso'; 
+        isValido = true;
 
-            form.classList.add('was-validated')
-        }, false)
-    })
-})()
+    } else {
+        mensagemErro.textContent = "Formato de e-mail inválido.";
+        mensagemErro.className = 'mensagem-status erro';
+        isValido = false;
+    }
+    btnEnviar.disabled = !isValido;
+}
 
-(function(){
-    'use strict'
-    const formControls = documen.querySelectorAll('.form-control, .form-select');
-    const validateField = (field) => {
-        if (field.checkValidity()) {
-            field.classList.remove('is-invalid');
-            field.classList.add('is-valid');
-        } else {
-            field.classList.remove('is-valid');
-            field.classList.add('is-invalid');
-        }
-    };
+document.getElementById('cadastroForm').addEventListener('submit', function(event) {
+    event.preventDefault(); 
+    if (!document.getElementById('btn-primary').disabled) {
+        alert('Cadastro enviado com sucesso para: ' + document.getElementById('email').value);
+        
+    } else {
+        alert('Por favor, corrija o e-mail antes de enviar.');
+    }
+});
 
-    formControls.forEach(field => {
-        field.addEventListener('blur', (e) => validateField(e.target)
-    )
-    });
-    const forms = document.querySelectorAll('.needs-validation')
-    Array.from(forms).forEach(form => {
-        form.addEventListener('submit', event => {
-            if (!form.checkValidity()) {
-                event.preventDefault()
-                event.stopPropagation()
-            }
-            form.classList.add('was-validated')
-        }, false)
-    })})();
+validarEmail();
